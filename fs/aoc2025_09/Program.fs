@@ -7,10 +7,10 @@ let area (x, y) (x1, y1) =
    (w + i64 1) * (h + i64 1)
 
 let one (lines : Seq<String>) = monad {
-   let corners = lines |> Array.ofSeq |> traverse (fun s ->
+   let corners = lines |> Array.ofSeq |> traverse (fun s -> ((
       match (s.Split ',') |> Array.ofSeq |> traverse parse with
       | Some [|x; y|] -> Some (x, y)
-      | _ -> None)
+      | _ -> None) : Option<_>))
    let! corners : _[] = corners ||! lazy "invalid input"
    let largest =
       let rec go acc i j =

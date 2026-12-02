@@ -2,5 +2,10 @@
 resolver = "3"
 members = ["aoc*"]
 
+[workspace.package]
+version = "0.1.0"
+authors = ["iriri"]
+edition = "2024"
+
 [workspace.dependencies]
 aoc = { path = "aoc" }

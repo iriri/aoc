@@ -54,7 +54,6 @@ two(const char* str, const char* end) {
       switch (*str++) {
       break;case 'L': sign = -1;
       break;case 'R': sign = 1;
-      break;default: assert(false);
       }
 
       auto n_x_str = parse_int(str, end);
@@ -66,10 +65,7 @@ two(const char* str, const char* end) {
       state = mod(state1, 100);
 
       str = n_x_str._1;
-      if (str != end) {
-         auto c = *str++;
-         assert(c == '\n');
-      }
+      if (str != end) str++;
    }
    printf("%u\n", zeroes);
 }

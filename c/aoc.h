@@ -20,6 +20,12 @@
 })
 #define xchg(l, r) xchg_(__COUNTER__, l, r)
 
+#define swap_(n, l, r) __extension__ ({ \
+   auto cat(sym, n) = l; \
+   *cat(sym, n) = xchg(r, *cat(sym, n)); \
+})
+#define swap(l, r) swap_(__COUNTER, l, r)
+
 #define try_(n, ...) __extension__ ({ \
    auto cat(sym, n) = __VA_ARGS__; \
    if ( \

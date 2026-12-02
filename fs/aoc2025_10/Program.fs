@@ -66,7 +66,7 @@ let one lines = monad {
    printfn "%d" n
    return rows }
 
-let two rows = monad {
+let two rows =
    use ctx = new Context ()
    let solveRow row =
       let solver = ctx.MkOptimize ()
@@ -98,11 +98,11 @@ let two rows = monad {
          let model = solver.Model
          Ok ((0, buttons) ||> fold (fun acc b -> acc + (model.Evaluate (b) :?> IntNum).Int))
 
-   let! n = (Ok 0, rows) ||> loop (fun acc row ->
+   (Ok 0, rows)
+   ||> loop (fun acc row ->
       let res = lift2 (+) acc (solveRow row)
       res, Result.isOk res)
-   printfn "%d" n
-   return () }
+   |>> printfn "%d"
 
 [<EntryPoint>]
 let main args = run (one >=> two) args

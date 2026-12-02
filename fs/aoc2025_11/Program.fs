@@ -19,7 +19,7 @@ let one lines = monad {
    printfn "%d" n
    return paths }
 
-let two paths = monad {
+let two paths =
    let dfs f (dac, fft, pos) = monad {
       let! edges = paths |> Map.tryFind pos
       let dac, fft = dac || pos = "dac", fft || pos = "fft"
@@ -28,9 +28,7 @@ let two paths = monad {
             if edge = "out" then Some (acc + (if dac && fft then u64 1 else u64 0))
             else f (dac, fft, edge) |>> (+) acc)
       return! branches }
-   let! n = (memoizeFix dfs) (false, false, "svr") ||! lazy "invalid input"
-   printfn "%d" n
-   return () }
+   (memoizeFix dfs) (false, false, "svr") ||! lazy "invalid input" |>> printfn "%d"
 
 [<EntryPoint>]
 let main args = run (one >=> two) args

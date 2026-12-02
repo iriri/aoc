@@ -24,10 +24,10 @@ let union (forest : _[]) i j =
       Some i
 
 let one (lines : Seq<String>) = monad {
-   let boxes = lines |> Array.ofSeq |> traverse (fun s ->
+   let boxes = lines |> Array.ofSeq |> traverse (fun s -> ((
       match (s.Split ',') |> Array.ofSeq |> traverse parse with
       | Some [|x; y; z|] -> Some (x, y, z)
-      | _ -> None)
+      | _ -> None) : Option<_>))
    let! boxes : _[] = boxes ||! lazy "invalid input"
 
    let distances =

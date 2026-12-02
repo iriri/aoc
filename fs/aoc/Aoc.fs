@@ -25,18 +25,14 @@ let indexOf (ss : String) (s : String) =
 let memoize f =
    let memo = HashMap ()
    fun x ->
-      match memo.TryGetValue x with
-      | true, x -> x
-      | _ ->
+      memo |> HashMap.tryFind x ?|| fun () ->
          let y = f x
          memo.Add (x, y)
          y
 
 let memoizeFix f x =
    let rec memoizeFix' f (memo : HashMap<_, _>) x =
-      match memo.TryGetValue x with
-      | true, x -> x
-      | _ ->
+      memo |> HashMap.tryFind x ?|| fun () ->
          let y = f (memoizeFix' f memo) x
          memo.Add (x, y)
          y

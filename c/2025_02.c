@@ -1,9 +1,8 @@
 #if 0
-cc -Wall -Wextra -g $0
+cc -Wall -Wextra -g $0 -lm
 ./a.out $@
 exit
 #endif
-#include <assert.h>
 #include <stdbool.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -27,12 +26,10 @@ one(const char* str, const char* end) {
    uint64_t sum = 0;
    while (str != end) {
       auto n_x_str = parse_u64(str, end);
-      auto n = n_x_str._0;
       auto m_x_str = parse_u64(n_x_str._1 + 1, end);
-      auto m = m_x_str._0;
       str = m_x_str._1 + 1;
 
-      for (auto i = n; i <= m; ++i) {
+      for (auto i = n_x_str._0; i <= m_x_str._0; ++i) {
          auto digits = (unsigned)__builtin_log10(i) + 1;
          if (digits % 2 == 0) {
             auto d = (uint64_t)__builtin_exp10(digits / 2);
@@ -48,17 +45,13 @@ two(const char* str, const char* end) {
    uint64_t sum = 0;
    while (str != end) {
       auto n_x_str = parse_u64(str, end);
-      auto n = n_x_str._0;
       auto m_x_str = parse_u64(n_x_str._1 + 1, end);
-      auto m = m_x_str._0;
       str = m_x_str._1 + 1;
 
-      for (auto i = n; i <= m; ++i) {
+      for (auto i = n_x_str._0; i <= m_x_str._0; ++i) {
          auto digits = (unsigned)__builtin_log10(i) + 1;
          for (unsigned j = 0; j <= digits / 2; ++j) {
-            if (j != 1 && digits % j != 0) {
-               continue;
-            }
+            if (j != 1 && digits % j != 0) continue;
             auto d = (uint64_t)__builtin_exp10(j);
             auto e = d;
             for (unsigned k = 0; k < (digits / j) - 1; ++k) {
