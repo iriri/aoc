@@ -9,6 +9,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <PackageReference Include="FSharp.Core" />
     <ProjectReference Include="..\aoc\aoc.fsproj" />
     <ProjectReference Include="..\pervs\pervs.fsproj" />
   </ItemGroup>

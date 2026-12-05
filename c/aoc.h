@@ -26,6 +26,7 @@
 })
 #define swap(l, r) swap_(__COUNTER, l, r)
 
+#ifdef __clang__
 #define try_(n, ...) __extension__ ({ \
    auto cat(sym, n) = __VA_ARGS__; \
    if ( \
@@ -36,6 +37,23 @@
       goto fail; \
    cat(sym, n); \
 })
+#else
+#define try_(n, ...) __extension__ ({ \
+   auto cat(sym, n) = __VA_ARGS__; \
+_Pragma("GCC diagnostic push") \
+_Pragma("GCC diagnostic ignored \"-Wbool-compare\"") \
+_Pragma("GCC diagnostic ignored \"-Wextra\"") \
+   if ( \
+      __builtin_choose_expr( \
+         __builtin_types_compatible_p(__typeof(cat(sym, n)), bool) || \
+            __builtin_classify_type(cat(sym, n)) == 5, \
+         !cat(sym, n), \
+         cat(sym, n) < 0)) \
+_Pragma("GCC diagnostic pop") \
+      goto fail; \
+   cat(sym, n); \
+})
+#endif
 #define try(...) try_(__COUNTER__, __VA_ARGS__)
 
 #define Pair(T, U) struct { T _0; U _1; }
@@ -49,6 +67,20 @@
    cat(sym2, n); \
 })
 #define mod(a, b) mod_(__COUNTER__, a, b)
+
+#define min_(n, a, b) __extension__ ({ \
+   auto cat(sym, n) = a; \
+   auto cat(sym1, n) = b; \
+   cat(sym, n) < cat(sym1, n) ? cat(sym, n) : cat(sym1, n); \
+})
+#define min(a, b) min_(__COUNTER__, a, b)
+
+#define max_(n, a, b) __extension__ ({ \
+   auto cat(sym, n) = a; \
+   auto cat(sym1, n) = b; \
+   cat(sym, n) > cat(sym1, n) ? cat(sym, n) : cat(sym1, n); \
+})
+#define max(a, b) max_(__COUNTER__, a, b)
 
 static inline void *
 xmalloc(size_t len) {

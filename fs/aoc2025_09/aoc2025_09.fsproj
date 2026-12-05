@@ -11,6 +11,7 @@
   <ItemGroup>
     <ProjectReference Include="..\aoc\aoc.fsproj" />
     <ProjectReference Include="..\pervs\pervs.fsproj" />
+    <PackageReference Include="FSharp.Core" />
   </ItemGroup>
 
 </Project>

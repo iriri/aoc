@@ -6,5 +6,6 @@
   <Project Path="aoc2025_10/aoc2025_10.fsproj" />
   <Project Path="aoc2025_11/aoc2025_11.fsproj" />
   <Project Path="aoc2025_12/aoc2025_12.fsproj" />
+  <Project Path="aoc2026_05/aoc2026_05.fsproj" />
   <Project Path="pervs/pervs.fsproj" />
 </Solution>
