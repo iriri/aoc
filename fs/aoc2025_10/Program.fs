@@ -2,6 +2,8 @@
 open Pervs
 open Microsoft.Z3 // Lol
 
+type Queue<'a> = System.Collections.Generic.Queue<'a>
+
 type [<Struct>] Lights = Lights of u64
 
 module Lights =
@@ -45,7 +47,7 @@ let parse lines =
    lines |> Array.ofSeq |> traverse parseRow
 
 let one lines = monad {
-   let rec bfs (queue : System.Collections.Generic.Queue<_>) visited row =
+   let rec bfs (queue : Queue<_>) visited row =
       if isEmpty queue then None else
          let lights, button, path = queue.Dequeue ()
          let lights = lights |> Lights.pushButton button
@@ -57,10 +59,7 @@ let one lines = monad {
 
    let! rows = parse lines
    let n = (0, rows) ||> fold (fun acc row ->
-      let queue =
-         row.Buttons
-         |> Seq.map (fun b -> Lights (u64 0), b, zero)
-         |> System.Collections.Generic.Queue<_>
+      let queue = row.Buttons |> Seq.map (fun b -> Lights (u64 0), b, zero) |> Queue
       let visited = Set.singleton (Lights (u64 0))
       acc + (bfs queue visited row ?| 0))
    printfn "%d" n

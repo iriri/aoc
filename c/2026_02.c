@@ -5,7 +5,6 @@ exit
 #endif
 #include <assert.h>
 #include <stdbool.h>
-#include <stddef.h>
 #include <stdio.h>
 
 #include "aoc.h"
@@ -36,17 +35,14 @@ void
 two(const char* str, const char* end) {
    unsigned cnts[6] = {0};
    while (str != end - 1) {
-      size_t n;
       switch (*str++) {
-      break;case 'r': n = 0;
-      break;case 'o': n = 1;
-      break;case 'y': n = 2;
-      break;case 'g': n = 3;
-      break;case 'b': n = 4;
-      break;case 'v': n = 5;
-      break;default: assert(false);
+      break;case 'r': ++cnts[0];
+      break;case 'o': ++cnts[1];
+      break;case 'y': ++cnts[2];
+      break;case 'g': ++cnts[3];
+      break;case 'b': ++cnts[4];
+      break;case 'v': ++cnts[5];
       }
-      ++cnts[n];
    }
    auto pos = 6 * cnts[0];
    pos += 5 + (6 * (cnts[5] - 1));
