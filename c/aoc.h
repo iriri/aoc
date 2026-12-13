@@ -90,6 +90,13 @@ xmalloc(size_t len) {
 }
 
 static inline void *
+xcalloc(size_t len) {
+   auto p = calloc(len, 1);
+   if (!p) abort();
+   return p;
+}
+
+static inline void *
 xrealloc(void *p, size_t len) {
    p = realloc(p, len);
    if (!p) abort();

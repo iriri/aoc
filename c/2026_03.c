@@ -3,7 +3,6 @@ cc -Wall -Wextra -g $0
 ./a.out $@
 exit
 #endif
-#include <assert.h>
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdio.h>

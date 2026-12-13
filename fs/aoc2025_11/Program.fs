@@ -3,9 +3,9 @@ open Pervs
 
 let parse (lines : Seq<String>) =
    (Map.empty, lines) ||> foldWhile (fun paths line ->
-      line |> indexOf ": " >>= fun i ->
+      line |> indexOf ": " |>> fun i ->
          let edges = line[i + 2..].Split ' ' |> Array.ofSeq
-         Some (paths |> Map.add line[..i - 1] edges))
+         paths |> Map.add line[..i - 1] edges)
 
 let one lines = monad {
    let! paths = parse lines ||! lazy "invalid input"
